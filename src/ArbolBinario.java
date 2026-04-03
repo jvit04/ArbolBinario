@@ -187,6 +187,7 @@ public int cuantosNodos(){
         return menorValor;
     }
 
+    //todo metodo que reconoce si un arbol binario es de busqueda.
 public boolean esArbolDeBusqueda() {
     return validarABB(this.raiz, null,null);
 }
@@ -214,21 +215,23 @@ private boolean validarABB(NodoArbolBinario<E> nodo, E limiteMin, E limiteMax){
     return izq && der;
 }
 
-
-
-
-
-
+//todo metodo para saber si un arbol binario esta equilibrado
     public boolean estaEquilibrado(){
+        //si esta vacío, retorna true
         if(this.isEmpty()) return true;
+        //si es hoja también es verdadero
         if(this.raiz.isLeaf()) return true;
 
+        //consigo arboles del lado izquierdo y derecho
         ArbolBinario<E> izq = new ArbolBinario<>(raiz.getArbolIzq());
         ArbolBinario<E> der = new ArbolBinario<>(raiz.getArbolDer());
-
+// Parte recursiva le pido a los lados izquierdos y derechos que validen si están equilibrados
         boolean booleanoIzq = izq.estaEquilibrado();
         boolean booleanoDer = der.estaEquilibrado();
 
+        //un arbol esta balanceado si la resta del nivel maximo izquierdo con el derecho es -1, 0 o 1
+        //para no complicar la condición, pedí el valor absoluto, asegurando -1 y 1
+        //Por tanto la condición recibe 0 o 1 si esta balanceado y un valor mayor si no.
         return Math.abs(izq.nivelMax()-der.nivelMax())<=1 && booleanoIzq && booleanoDer;
     }
 
@@ -361,8 +364,6 @@ private boolean validarABB(NodoArbolBinario<E> nodo, E limiteMin, E limiteMax){
     }
 
     //todo recorridoAnchura General
-    //No habia leido la orden del examen bien, asi que hice un recorrido en anchura general
-    //De todos modos, me sirvió de base para hacer el otro.
     public ArrayList<E> recorridoAnchura(){
         //este recorrido se caracteriza por hacerse en una cola
         Queue<NodoArbolBinario<E>> cola = new ArrayDeque<>();
@@ -451,7 +452,41 @@ private boolean validarABB(NodoArbolBinario<E> nodo, E limiteMin, E limiteMax){
         }
         //retorno la lista
         return lista;
+    }
 
+    //todo fusion de arboles
+    public ArbolBinario<Integer> fusionar(ArbolBinario<Integer> arbol2){
+        //caso base: ambas raíces vacías
+        if(this.isEmpty() && arbol2.isEmpty())return new ArbolBinario<>();
+        //caso base: this vacio o arbol2 vacio
+        if(this.isEmpty()) return arbol2;
+        if(arbol2.isEmpty())return (ArbolBinario<Integer>) this;
+
+        //hago de una vez casteo del arbol actual a Integer
+        ArbolBinario<Integer> arbol1 = (ArbolBinario<Integer>) this;
+        //en caso que haya superposición obtengo el arbolfusionado con la raíz sumada.
+        ArbolBinario<Integer> arbolFusionado = getSuperposicion(arbol2, arbol1);
+
+        //Creo el campo para la recursividad
+        ArbolBinario<Integer> arbolIzq1 = new ArbolBinario<>(arbol1.raiz.arbolIzq);
+        ArbolBinario<Integer> arbolDer1 = new ArbolBinario<>(arbol1.raiz.arbolDer);
+
+        ArbolBinario<Integer> arbolIzq2 = new ArbolBinario<>(arbol2.raiz.arbolIzq);
+        ArbolBinario<Integer> arbolDer2 = new ArbolBinario<>(arbol2.raiz.arbolDer);
+
+        //aplico lo mismo para arbol derecho e izquierdo
+        arbolFusionado.raiz.setArbolIzq(arbolIzq1.fusionar(arbolIzq2).raiz);
+        arbolFusionado.raiz.setArbolDer(arbolDer1.fusionar(arbolDer2).raiz);
+
+        //retorno el arbolFusionado
+       return arbolFusionado;
+
+    }
+    //metodo que se encarga de fusionar raíces enteras
+    private static ArbolBinario<Integer> getSuperposicion(ArbolBinario<Integer> arbol2, ArbolBinario<Integer> arbol1) {
+        ArbolBinario<Integer> arbolFusionado = new ArbolBinario<>();
+        arbolFusionado.setRaiz(new NodoArbolBinario<>(arbol1.raiz.valor+ arbol2.raiz.valor));
+        return arbolFusionado;
     }
 }
 

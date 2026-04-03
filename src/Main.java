@@ -69,7 +69,7 @@ public class Main {
         // =========================================================
         //               NUEVAS PRUEBAS PARA ES_HEAP
         // =========================================================
-        System.out.println("\n--- 🏗️ PRUEBAS DE HEAP ---");
+        System.out.println("\n--- \uD83C\uDFD7️ PRUEBAS DE HEAP ---");
 
         // El árbol original de Strings fallará porque el nodo D solo tiene hijo derecho (hay un hueco)
         System.out.println("1. Árbol original de Strings ¿es Min-Heap?: " + arbol.esHeap(true) + " (Debe ser false por tener huecos)");
@@ -129,7 +129,7 @@ public class Main {
         // =========================================================
         //     NUEVAS PRUEBAS PARA RECORRIDO EN ANCHURA (NIVELES)
         // =========================================================
-        System.out.println("\n--- 📍 PRUEBAS DE RECORRIDO ENTRE NIVELES ---");
+        System.out.println("\n--- \uD83D\uDCCD PRUEBAS DE RECORRIDO ENTRE NIVELES ---");
 
         // Estructura actual de 'arbol':
         // Nivel 1: A
@@ -154,6 +154,67 @@ public class Main {
 
         System.out.println("Niveles fuera de rango (5 al 6): " + arbol.recorridoAnchuraEntreNiveles(5, 6));
         // Esperado: [] (Para probar que el break y límites funcionan)
-    }
 
+
+        // =========================================================
+        //     PRUEBAS PARA FUSIÓN DE ÁRBOLES (NUEVO)
+        // =========================================================
+        System.out.println("\n--- \uD83C\uDF33 PRUEBAS DE FUSIÓN DE ÁRBOLES ---");
+
+        /* Vamos a crear el Árbol 1:
+                 1
+               /   \
+              3     2
+             /
+            5
+        */
+        NodoArbolBinario<Integer> t1_1 = new NodoArbolBinario<>(1);
+        NodoArbolBinario<Integer> t1_3 = new NodoArbolBinario<>(3);
+        NodoArbolBinario<Integer> t1_2 = new NodoArbolBinario<>(2);
+        NodoArbolBinario<Integer> t1_5 = new NodoArbolBinario<>(5);
+
+        t1_1.setArbolIzq(t1_3);
+        t1_1.setArbolDer(t1_2);
+        t1_3.setArbolIzq(t1_5);
+
+        ArbolBinario<Integer> arbolParaFusion1 = new ArbolBinario<>(t1_1, cmpInt);
+
+        /* Vamos a crear el Árbol 2:
+                 2
+               /   \
+              1     3
+               \     \
+                4     7
+        */
+        NodoArbolBinario<Integer> t2_2 = new NodoArbolBinario<>(2);
+        NodoArbolBinario<Integer> t2_1 = new NodoArbolBinario<>(1);
+        NodoArbolBinario<Integer> t2_3 = new NodoArbolBinario<>(3);
+        NodoArbolBinario<Integer> t2_4 = new NodoArbolBinario<>(4);
+        NodoArbolBinario<Integer> t2_7 = new NodoArbolBinario<>(7);
+
+        t2_2.setArbolIzq(t2_1);
+        t2_2.setArbolDer(t2_3);
+        t2_1.setArbolDer(t2_4);
+        t2_3.setArbolDer(t2_7);
+
+        ArbolBinario<Integer> arbolParaFusion2 = new ArbolBinario<>(t2_2, cmpInt);
+
+        System.out.println("Árbol 1 (Anchura): " + arbolParaFusion1.recorridoAnchura());
+        // Esperado: [1, 3, 2, 5]
+        System.out.println("Árbol 2 (Anchura): " + arbolParaFusion2.recorridoAnchura());
+        // Esperado: [2, 1, 3, 4, 7]
+
+        // Llamamos a tu método fusionar
+        ArbolBinario<Integer> arbolFusionado = arbolParaFusion1.fusionar(arbolParaFusion2);
+
+        /* Árbol Fusionado Esperado:
+                 3  (1+2)
+               /   \
+          (3+1) 4     5 (2+3)
+               / \     \
+              5   4     7
+        */
+        System.out.println("Árbol Fusionado (Anchura): " + arbolFusionado.recorridoAnchura());
+        // Esperado: [3, 4, 5, 5, 4, 7]
+    }
 }
