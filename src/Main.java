@@ -1,4 +1,5 @@
 import java.util.Comparator;
+import java.util.HashMap; // No olvides esta importación
 
 public class Main {
     public static void main(String[] args) {
@@ -69,7 +70,7 @@ public class Main {
         // =========================================================
         //               NUEVAS PRUEBAS PARA ES_HEAP
         // =========================================================
-        System.out.println("\n--- \uD83C\uDFD7️ PRUEBAS DE HEAP ---");
+        System.out.println("\n--- 🏗️ PRUEBAS DE HEAP ---");
 
         // El árbol original de Strings fallará porque el nodo D solo tiene hijo derecho (hay un hueco)
         System.out.println("1. Árbol original de Strings ¿es Min-Heap?: " + arbol.esHeap(true) + " (Debe ser false por tener huecos)");
@@ -129,45 +130,20 @@ public class Main {
         // =========================================================
         //     NUEVAS PRUEBAS PARA RECORRIDO EN ANCHURA (NIVELES)
         // =========================================================
-        System.out.println("\n--- \uD83D\uDCCD PRUEBAS DE RECORRIDO ENTRE NIVELES ---");
-
-        // Estructura actual de 'arbol':
-        // Nivel 1: A
-        // Nivel 2: B, C
-        // Nivel 3: D
-        // Nivel 4: E
+        System.out.println("\n--- 📍 PRUEBAS DE RECORRIDO ENTRE NIVELES ---");
 
         System.out.println("Niveles 1 al 2: " + arbol.recorridoAnchuraEntreNiveles(1, 2));
-        // Esperado: [A, B, C]
-
         System.out.println("Niveles 2 al 3: " + arbol.recorridoAnchuraEntreNiveles(2, 3));
-        // Esperado: [B, C, D]
-
         System.out.println("Niveles 2 al 4: " + arbol.recorridoAnchuraEntreNiveles(2, 4));
-        // Esperado: [B, C, D, E]
-
         System.out.println("Niveles 3 al 4: " + arbol.recorridoAnchuraEntreNiveles(3, 4));
-        // Esperado: [D, E]
-
         System.out.println("Niveles invertidos (3 al 2): " + arbol.recorridoAnchuraEntreNiveles(3, 2));
-        // Esperado: [B, C, D] (Para probar tu lógica de intercambio)
-
         System.out.println("Niveles fuera de rango (5 al 6): " + arbol.recorridoAnchuraEntreNiveles(5, 6));
-        // Esperado: [] (Para probar que el break y límites funcionan)
-
 
         // =========================================================
-        //     PRUEBAS PARA FUSIÓN DE ÁRBOLES (NUEVO)
+        //     PRUEBAS PARA FUSIÓN DE ÁRBOLES
         // =========================================================
-        System.out.println("\n--- \uD83C\uDF33 PRUEBAS DE FUSIÓN DE ÁRBOLES ---");
+        System.out.println("\n--- 🌳 PRUEBAS DE FUSIÓN DE ÁRBOLES ---");
 
-        /* Vamos a crear el Árbol 1:
-                 1
-               /   \
-              3     2
-             /
-            5
-        */
         NodoArbolBinario<Integer> t1_1 = new NodoArbolBinario<>(1);
         NodoArbolBinario<Integer> t1_3 = new NodoArbolBinario<>(3);
         NodoArbolBinario<Integer> t1_2 = new NodoArbolBinario<>(2);
@@ -179,13 +155,6 @@ public class Main {
 
         ArbolBinario<Integer> arbolParaFusion1 = new ArbolBinario<>(t1_1, cmpInt);
 
-        /* Vamos a crear el Árbol 2:
-                 2
-               /   \
-              1     3
-               \     \
-                4     7
-        */
         NodoArbolBinario<Integer> t2_2 = new NodoArbolBinario<>(2);
         NodoArbolBinario<Integer> t2_1 = new NodoArbolBinario<>(1);
         NodoArbolBinario<Integer> t2_3 = new NodoArbolBinario<>(3);
@@ -200,21 +169,37 @@ public class Main {
         ArbolBinario<Integer> arbolParaFusion2 = new ArbolBinario<>(t2_2, cmpInt);
 
         System.out.println("Árbol 1 (Anchura): " + arbolParaFusion1.recorridoAnchura());
-        // Esperado: [1, 3, 2, 5]
         System.out.println("Árbol 2 (Anchura): " + arbolParaFusion2.recorridoAnchura());
-        // Esperado: [2, 1, 3, 4, 7]
 
-        // Llamamos a tu método fusionar
         ArbolBinario<Integer> arbolFusionado = arbolParaFusion1.fusionar(arbolParaFusion2);
-
-        /* Árbol Fusionado Esperado:
-                 3  (1+2)
-               /   \
-          (3+1) 4     5 (2+3)
-               / \     \
-              5   4     7
-        */
         System.out.println("Árbol Fusionado (Anchura): " + arbolFusionado.recorridoAnchura());
-        // Esperado: [3, 4, 5, 5, 4, 7]
+
+
+        // =========================================================
+        //     NUEVAS PRUEBAS PARA RECONSTRUCCIÓN DE HUFFMAN
+        // =========================================================
+        System.out.println("\n--- 🗺️ PRUEBAS DE RECONSTRUCCIÓN DE HUFFMAN ---");
+
+        // 1. Creamos la tabla basada en el ejercicio
+        HashMap<Character, String> tablaHuffman = new HashMap<>();
+        tablaHuffman.put('a', "0");
+        tablaHuffman.put('b', "111");
+        tablaHuffman.put('c', "1011");
+        tablaHuffman.put('d', "100");
+        tablaHuffman.put('r', "110");
+        tablaHuffman.put('!', "1010");
+
+        // 2. Creamos una instancia vacía del árbol para llamar a la función
+        ArbolBinario<Character> constructorHuffman = new ArbolBinario<>();
+
+        // 3. Generamos el árbol
+        ArbolBinario<Character> arbolHuffman = constructorHuffman.huffman(tablaHuffman);
+
+        System.out.println("Recorrido en Anchura del Árbol de Huffman:");
+        // Nota: Los nodos por donde solo "pasamos" (nodos internos) deberían tener
+        // el comodín que programaste (ej. '*').
+        // El recorrido en anchura esperado según la estructura de la imagen sería:
+        // [*, a, *, *, *, d, *, r, b, !, c]
+        System.out.println(arbolHuffman.recorridoAnchura());
     }
 }

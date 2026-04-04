@@ -1,7 +1,4 @@
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.Queue;
+import java.util.*;
 
 public class ArbolBinario<E> {
     NodoArbolBinario<E> raiz;
@@ -488,6 +485,21 @@ private boolean validarABB(NodoArbolBinario<E> nodo, E limiteMin, E limiteMax){
         arbolFusionado.setRaiz(new NodoArbolBinario<>(arbol1.raiz.valor+ arbol2.raiz.valor));
         return arbolFusionado;
     }
+
+    public ArbolBinario<Character> huffman(HashMap<Character, String> tabla){
+        //caso baso: mapa vacío
+        if(tabla.isEmpty()) return new ArbolBinario<>();
+        //arbol huffman que voy a devolver
+        ArbolBinario<Character> huffman = new ArbolBinario<>(new NodoArbolBinario<>('*'));
+        //debo recorrer el mapa para ir obteniendo lo valores que necesito
+        for (Character character:tabla.keySet()){
+            //cree un metodo a nivel de nodo que se encargue directamente de
+            //crear el nodo huffman de manera recursiva.
+            huffman.raiz.insertarNodoHuffman(character,tabla.get(character));
+        }
+        return huffman;
+    }
+
 }
 
 
