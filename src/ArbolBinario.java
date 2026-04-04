@@ -499,7 +499,6 @@ private boolean validarABB(NodoArbolBinario<E> nodo, E limiteMin, E limiteMax){
         }
         return huffman;
     }
-
 }
 
 

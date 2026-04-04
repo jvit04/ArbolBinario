@@ -52,14 +52,16 @@ public class NodoArbolBinario <E>{
         if (cadenaActual.charAt(0)=='1'){
             if(this.arbolDer==null){
                 this.setArbolDer((NodoArbolBinario<E>) new NodoArbolBinario<Object>('*'));
-                this.arbolDer.insertarNodoHuffman(c,cadenaActual.substring(1));
             }
+            this.arbolDer.insertarNodoHuffman(c,cadenaActual.substring(1));
+
         }
         else {
             if(this.arbolIzq==null){
                 this.setArbolIzq((NodoArbolBinario<E>) new NodoArbolBinario<Object>('*'));
-                this.arbolIzq.insertarNodoHuffman(c,cadenaActual.substring(1));
             }
+            this.arbolIzq.insertarNodoHuffman(c,cadenaActual.substring(1));
+
         }
     }
 }
